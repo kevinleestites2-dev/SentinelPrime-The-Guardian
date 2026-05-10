@@ -1,0 +1,31 @@
+name: SentinelPrime — Secret Scanner
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+  schedule:
+    - cron: '0 */6 * * *'  # Every 6 hours
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    name: Gitleaks Secret Scan
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
+
+      - name: Alert Telegram on leak detected
+        if: failure()
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_TOKEN }}/sendMessage" \
+            -d chat_id="${{ secrets.TELEGRAM_CHAT_ID }}" \
+            -d text="🚨 SENTINELPRIME ALERT: Secret leak detected in ${{ github.repository }} — branch ${{ github.ref_name }}. Commit: ${{ github.sha }}. ROTATE KEYS IMMEDIATELY."
