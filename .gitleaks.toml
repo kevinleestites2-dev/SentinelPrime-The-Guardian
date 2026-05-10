@@ -1,0 +1,36 @@
+[allowlist]
+  description = "SentinelPrime Allowlist"
+  paths = [
+    '''.gitleaks.toml''',
+    '''README.md'''
+  ]
+
+[[rules]]
+  id = "telegram-bot-token"
+  description = "Telegram Bot Token"
+  regex = '''\d+:AA[a-zA-Z0-9_-]{33}'''
+  tags = ["telegram", "pantheon"]
+
+[[rules]]
+  id = "polymarket-api-key"
+  description = "Polymarket/CLOB API Key"
+  regex = '''[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}'''
+  tags = ["polymarket", "pantheon"]
+
+[[rules]]
+  id = "stripe-live-key"
+  description = "Stripe Live Secret Key"
+  regex = '''sk_live_[a-zA-Z0-9]{24,}'''
+  tags = ["stripe", "pantheon"]
+
+[[rules]]
+  id = "ethereum-private-key"
+  description = "Ethereum/Polygon Private Key"
+  regex = '''0x[a-fA-F0-9]{64}'''
+  tags = ["ethereum", "pantheon"]
+
+[[rules]]
+  id = "railway-token"
+  description = "Railway API Token"
+  regex = '''[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}'''
+  tags = ["railway", "pantheon"]
